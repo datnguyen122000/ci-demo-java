@@ -1,0 +1,32 @@
+# Tên của workflow. Hiện ở tab Actions trên GitHub. Đặt tên gì cũng được.
+name: CI
+
+# Khi nào workflow này chạy. "on" là từ khóa bắt buộc, không đổi được.
+on:
+  push:            # chạy mỗi khi có người push code lên GitHub
+  pull_request:    # chạy khi có pull request mở ra hoặc cập nhật
+
+# Danh sách các công việc (job). "jobs" là từ khóa bắt buộc.
+jobs:
+  # "test" là tên của job, tự đặt được (ví dụ "kiem-tra", "build").
+  test:
+    # Máy ảo sẽ dùng để chạy job. Phải là tên runner hợp lệ của GitHub,
+    # ubuntu-latest nghĩa là Ubuntu phiên bản mới nhất.
+    runs-on: ubuntu-latest
+
+    # Các bước chạy lần lượt trên máy ảo. Từ khóa "steps" là bắt buộc.
+    steps:
+      # Bước 1: tải code của repo về máy ảo.
+      # "uses" gọi một action có sẵn. Phần sau dấu @ là phiên bản (v4).
+      - uses: actions/checkout@v4
+
+      # Bước 2: cài Java (JDK) lên máy ảo.
+      - uses: actions/setup-java@v4
+        # "with" truyền tham số cho action ở trên.
+        with:
+          distribution: temurin   # nhà phân phối JDK; temurin là bản miễn phí phổ biến
+          java-version: 17        # phiên bản Java cần dùng, phải khớp với pom.xml
+
+      # Bước 3: chạy lệnh "mvn test" trong terminal của máy ảo.
+      # Lệnh này chạy toàn bộ test. Nếu có test lỗi, bước này thất bại và job báo đỏ.
+      - run: mvn test
