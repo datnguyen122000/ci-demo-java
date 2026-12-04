@@ -8,7 +8,7 @@ class CalculatorTest {
 
     @Test
     void congHaiSoDuong() {
-        assertEquals(6, new Calculator().sum(2, 3));
+        assertEquals(5, new Calculator().sum(2, 3));
     }
 
     @Test
